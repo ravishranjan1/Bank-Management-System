@@ -1,0 +1,5 @@
+accountId,customerId,type,balance,active,overdraft,interestRate
+A109,C104,SAVINGS,1001.010025,true,0.0,6.0
+A110,C104,CHECKING,6700.0,true,7000.0,0.0
+A112,C108,SAVINGS,1533.871527777779,true,0.0,5.0
+A113,C108,CHECKING,3890.0,true,7000.0,0.0
