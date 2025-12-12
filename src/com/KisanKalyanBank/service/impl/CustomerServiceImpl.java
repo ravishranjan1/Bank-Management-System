@@ -12,7 +12,7 @@ import java.util.logging.Logger;
 public class CustomerServiceImpl implements CustomerService {
 
     private static final Logger log =  Logger.getLogger(CustomerServiceImpl.class.getName());
-    private  CustomerRepository customerRepository;
+    private final  CustomerRepository customerRepository;
 
     public CustomerServiceImpl(CustomerRepository customerRepository) {
         this.customerRepository = customerRepository;

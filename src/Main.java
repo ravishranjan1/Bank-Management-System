@@ -14,7 +14,7 @@ import java.nio.file.Paths;
 public class Main {
     public static void main(String[] args) {
 
-        Path dataDir = Paths.get("D:\\Project\\Bank-System\\BankManagement\\data");
+        Path dataDir = Paths.get("D:\\Project\\Bank_Management_System\\BankManagement\\data");
 
         CustomerRepository customerRepository = new CustomerCsvRepositoryImpl(dataDir.resolve("customers.csv"));
         CustomerService customerService = new CustomerServiceImpl(customerRepository);

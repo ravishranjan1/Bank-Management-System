@@ -36,6 +36,10 @@ public class CustomerCsvRepositoryImpl implements CustomerRepository {
         for(CustomerModel x : list){
             if(x.getId().equalsIgnoreCase(c.getId())){
                 throw new CustomerAlreadyPresentException("Customer with ID " + c.getId() + " already exists");
+            }else if(x.getPhone().equalsIgnoreCase(c.getPhone())){
+                throw new CustomerAlreadyPresentException("Customer with this Phone : "+c.getPhone()+" already present");
+            } else if (x.getEmail().equalsIgnoreCase(c.getEmail())) {
+                throw new CustomerAlreadyPresentException("Customer with this Email : "+c.getEmail()+" already present");
             }
         }
 

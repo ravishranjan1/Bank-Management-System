@@ -4,8 +4,8 @@ import java.io.*;
 import java.nio.file.Files;
 
 public class IdGenerator {
-    private static final String customer_Id_File = "D:\\Project\\Bank-System\\BankManagement\\data\\customer-seq.txt";
-    private static final String account_Id_File = "D:\\Project\\Bank-System\\BankManagement\\data\\account-seq.txt";
+    private static final String customer_Id_File = "D:\\Project\\Bank_Management_System\\BankManagement\\data\\customer-seq.txt";
+    private static final String account_Id_File = "D:\\Project\\Bank_Management_System\\BankManagement\\data\\account-seq.txt";
 
     private static int readLastNumber(String filePath){
         try{
