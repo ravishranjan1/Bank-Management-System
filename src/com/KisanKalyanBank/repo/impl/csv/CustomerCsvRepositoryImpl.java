@@ -11,6 +11,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 public class CustomerCsvRepositoryImpl implements CustomerRepository {
@@ -72,10 +73,12 @@ public class CustomerCsvRepositoryImpl implements CustomerRepository {
         List<CustomerModel> list = findAll();
         boolean isRemoved = false;
 
-        for(CustomerModel x : list){
-            if(x.getId().equalsIgnoreCase(id)){
+        Iterator<CustomerModel> iterator = list.iterator();
+        while (iterator.hasNext()) {
+            CustomerModel c = iterator.next();
+            if (c.getId().equalsIgnoreCase(id)) {
+                iterator.remove();
                 isRemoved = true;
-                list.remove(x);
                 break;
             }
         }

@@ -20,6 +20,7 @@ public class Main {
         CustomerService customerService = new CustomerServiceImpl(customerRepository);
         CustomerHandler customerHandler = new CustomerHandler(customerService);
 
+
         TransactionRepository transactionRepository = new TransactionCsvRepositoryImpl(dataDir.resolve("transaction.csv"));
         TransactionService transactionService = new TransactionServiceImpl(transactionRepository);
 

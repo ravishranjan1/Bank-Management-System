@@ -26,57 +26,67 @@ public class AccountServiceImpl implements AccountService {
 
     @Override
     public boolean createAccount(String customerId, AccountType type, double initialDeposit) {
-        AccountModel acc = null;
-        boolean active = true;
-        LocalDate openedDate = LocalDate.now();
-
-        if(type == AccountType.SAVINGS){
-            System.out.print("Enter  annualInterestRate : ");
-            double annualInterestRate = sc.nextDouble();
-            String accountId = IdGenerator.accountId();
-            SavingsAccountModel s = new SavingsAccountModel();
-
-            s.setAccountId(accountId);
-            s.setCustomerId(customerId);
-            s.setBalance(initialDeposit);
-            s.setActive(active);
-            s.setOpenedDate(openedDate);
-            s.setAnnualInterestRate(annualInterestRate);
-
-            acc = s;
-
-        } else if (type == AccountType.CHECKING) {
-            System.out.print("Enter  OverDraftLimit : ");
-            double overDraftLimit = sc.nextDouble();
-            String accountId = IdGenerator.accountId();
-            CheckingAccountModel c = new CheckingAccountModel();
-
-            c.setAccountId(accountId);
-            c.setCustomerId(customerId);
-            c.setBalance(initialDeposit);
-            c.setActive(active);
-            c.setOpenedDate(openedDate);
-            c.setOverDraftLimit(overDraftLimit);
-
-            acc = c;
-
-        }
-        else{
-            log.info("Account Type Not Matched");
-            return false;
-        }
-
         try {
-            accountRepository.createAccount(acc);
-            log.info("Account Created Successfully");
-            return true;
+            accountRepository.isAccountExist(customerId,type);
+
+            AccountModel acc = null;
+            boolean active = true;
+            LocalDate openedDate = LocalDate.now();
+
+            if(type == AccountType.SAVINGS){
+                System.out.print("Enter  annualInterestRate : ");
+                double annualInterestRate = sc.nextDouble();
+                String accountId = IdGenerator.accountId();
+                SavingsAccountModel s = new SavingsAccountModel();
+
+                s.setAccountId(accountId);
+                s.setCustomerId(customerId);
+                s.setBalance(initialDeposit);
+                s.setActive(active);
+                s.setOpenedDate(openedDate);
+                s.setAnnualInterestRate(annualInterestRate);
+                s.setType(type);
+                acc = s;
+
+            } else if (type == AccountType.CHECKING) {
+                System.out.print("Enter  OverDraftLimit : ");
+                double overDraftLimit = sc.nextDouble();
+                String accountId = IdGenerator.accountId();
+                CheckingAccountModel c = new CheckingAccountModel();
+
+                c.setAccountId(accountId);
+                c.setCustomerId(customerId);
+                c.setBalance(initialDeposit);
+                c.setActive(active);
+                c.setOpenedDate(openedDate);
+                c.setOverDraftLimit(overDraftLimit);
+                c.setType(type);
+                acc = c;
+
+            }
+            else{
+                log.info("Account Type Not Matched");
+                return false;
+            }
+
+            try {
+                accountRepository.createAccount(acc);
+                log.info("Account Created Successfully");
+                return true;
+            } catch (IOException e) {
+                e.printStackTrace();
+                log.severe("IOException occurred, Account not added " + e.getMessage());
+            } catch (AccountAlreadyPresentException e) {
+                e.printStackTrace();
+                log.severe("AccountAlreadyPresentException occurred "  + e.getMessage());
+            }
         } catch (IOException e) {
-            e.printStackTrace();
-            log.severe("IOException occurred, Account not added " + e.getMessage());
-        } catch (AccountAlreadyPresentException e) {
-            e.printStackTrace();
-            log.severe("AccountAlreadyPresentException occurred "  + e.getMessage());
+            log.severe("IOException occurred "+e.getMessage());
+        } catch(AccountAlreadyPresentException e){
+            log.severe("AccountAlreadyPresentException Occurred, Account not created "+e.getMessage());
         }
+
+
         return false;
     }
 

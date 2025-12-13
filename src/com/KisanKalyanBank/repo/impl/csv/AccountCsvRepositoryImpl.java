@@ -13,6 +13,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 public class AccountCsvRepositoryImpl implements AccountRepository {
@@ -64,20 +65,13 @@ public class AccountCsvRepositoryImpl implements AccountRepository {
     @Override
     public AccountModel getAccountById(String accountId) throws IOException, AccountNotFoundException{
         List<AccountModel> list = findAll();
-        AccountModel a = null;
-        boolean isFound= false;
 
-        for(AccountModel x : list){
-            if(x.getAccountId().equalsIgnoreCase(accountId)){
-                a = x;
-                isFound=true;
+        for(AccountModel acc : list){
+            if(acc.getAccountId().equalsIgnoreCase(accountId)){
+                return acc;
             }
         }
-        if(!isFound){
-            throw new AccountNotFoundException("Account not found with ID : "+accountId);
-        }
-
-        return a;
+        return null;
     }
 
     @Override
@@ -106,10 +100,12 @@ public class AccountCsvRepositoryImpl implements AccountRepository {
         List<AccountModel> list = findAll();
         boolean isRemoved = false;
 
-        for(AccountModel x : list){
-            if(x.getAccountId().equalsIgnoreCase(accountId)){
-                list.remove(x);
-                isRemoved = true;
+        Iterator<AccountModel> iterator = list.iterator();
+        while (iterator.hasNext()) {
+            AccountModel acc = iterator.next();
+            if (acc.getAccountId().equalsIgnoreCase(accountId)) {
+                iterator.remove();
+                isRemoved= true;
                 break;
             }
         }
@@ -118,6 +114,17 @@ public class AccountCsvRepositoryImpl implements AccountRepository {
         }
 
         writeAll(list);
+    }
+
+    @Override
+    public boolean isAccountExist(String customerId, AccountType accType) throws IOException, AccountAlreadyPresentException{
+        List<AccountModel> list = findAll();
+        for(AccountModel acc : list){
+            if(acc.getCustomerId().equalsIgnoreCase(customerId) && acc.getType().equals(accType)){
+                throw new AccountAlreadyPresentException("Customer with this Id : "+customerId+" and AccountType "+accType+" already present");
+            }
+        }
+        return false;
     }
 
 

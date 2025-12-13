@@ -8,6 +8,7 @@ public abstract class AccountModel {
     private double balance;
     private boolean active;
     private LocalDate openedDate;
+    private AccountType type;
 
     public String getAccountId() {
         return accountId;
@@ -47,6 +48,14 @@ public abstract class AccountModel {
 
     public void setOpenedDate(LocalDate openedDate) {
         this.openedDate = openedDate;
+    }
+
+    public AccountType getType() {
+        return type;
+    }
+
+    public void setType(AccountType type) {
+        this.type = type;
     }
 
     @Override

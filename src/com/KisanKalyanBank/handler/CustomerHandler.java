@@ -79,7 +79,8 @@ public class CustomerHandler {
                 c.getId(),
                 c.getName(),
                 c.getPhone(),
-                c.getEmail());
+                c.getEmail()
+        );
 
     }
 
